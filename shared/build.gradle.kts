@@ -1,3 +1,4 @@
+import org.jetbrains.compose.internal.utils.getLocalProperty
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -5,6 +6,7 @@ plugins {
     alias(libs.plugins.androidMultiplatformLibrary)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.buildConfig)
 }
 
 kotlin {
@@ -53,13 +55,17 @@ kotlin {
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.androidx.lifecycle.runtimeCompose)
+            implementation(libs.fuel)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
         }
     }
 }
-
 dependencies {
     androidRuntimeClasspath(libs.compose.uiTooling)
+}
+
+buildConfig {
+    buildConfigField("String", "API_KEY", getLocalProperty("api.key"))
 }
